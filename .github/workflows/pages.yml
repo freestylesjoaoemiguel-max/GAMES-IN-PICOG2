@@ -131,8 +131,9 @@ jobs:
             cp webxr/index.html site/pico-vr/
             cp -r webxr/css webxr/dist site/pico-vr/
             rm -f site/pico-vr/dist/*.map
+            cp -r site/pico-vr site/webxr
           else
-            echo "::warning::Pico VR WebXR build failed - site published without /pico-vr/"
+            echo "::warning::Pico VR WebXR build failed - site published without /pico-vr/ and /webxr/"
           fi
           touch site/.nojekyll
           (cd discord-vr-g2/build/webxr && zip -qr ../Discord-VR-G2-WebXR.zip .)

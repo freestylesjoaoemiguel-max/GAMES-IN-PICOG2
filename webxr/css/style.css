@@ -22,3 +22,11 @@ button.secondary{margin-top:10px}
 pre{white-space:pre-wrap;word-break:break-word;background:#050912;border-radius:10px;padding:10px;font-size:.78rem;max-height:360px;overflow:auto}
 footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 li{margin:.3em 0}
+body{background:radial-gradient(ellipse at 85% 0%,#383266,transparent 45%),linear-gradient(155deg,#102c42,#080c1c 48%);min-height:100vh}
+h1{color:white;letter-spacing:-.045em;font-size:2.5rem}
+.sub{color:#83f1df;letter-spacing:.08em;font-size:.9rem}
+.card{background:#101931ed;border-color:#354368;border-radius:24px;padding:20px}
+.opt:has(input:checked){background:#173b4b;border-color:#69efdb}
+.opt input{accent-color:#61edda}
+button.primary:enabled{background:linear-gradient(115deg,#65ffda,#83ceff);border-radius:32px}
+button:hover,.opt:hover{outline:2px solid #80ebff}

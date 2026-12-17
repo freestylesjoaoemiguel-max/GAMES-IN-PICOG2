@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { ApkReader, listEnvironments } from '../src/apk.js';
+import { openEnvironmentArchive, ApkReader, listEnvironments } from '../src/apk.js';
 import { parseScene, readMesh, worldMatrices } from '../src/scene.js';
 import { parseKtx, limitMips } from '../src/ktx.js';
 import { sceneUnitScale } from '../src/modes/viewer.js';
@@ -119,5 +119,16 @@ test('cenas reais do APK: as 7 abrem, índices válidos e texturas ASTC legívei
     assert.ok(s.meshes.length > 10 && s.nodes.length > 10, n);
     for (const t of s.textureNames) { const kb = fs.readFileSync(`${ENV}/${n}/${t}`); const k = parseKtx(kb.buffer.slice(kb.byteOffset, kb.byteOffset + kb.byteLength)); assert.ok(k.mips.length >= 5, t); }
     for (const mt of s.materials) assert.ok(mt.texture < s.textureNames.length);
+  }
+});
+
+test('Metulas em ZIP com pasta ou APK interno', async () => {
+  const path = 'assets/env/ilha/scene.bin';
+  const inner = makeZip([[path, 'MODELO']]);
+  for (const zip of [makeZip([['Metulas/' + path, 'MODELO']]),
+    makeZip([['Metulas.apk', await inner.arrayBuffer(), true]])]) {
+    const apk = await openEnvironmentArchive(zip);
+    assert.equal(listEnvironments(apk)[0].name, 'ilha');
+    assert.equal(await (await apk.blob_(path)).text(), 'MODELO');
   }
 });

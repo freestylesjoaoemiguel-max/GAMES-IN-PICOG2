@@ -1,3 +1,4 @@
+import { remote } from './modes/orbit.js';
 import * as THREE from 'three';
 import { HandState, Bindings, describeHand } from './inputmap.js';
 import { UI } from './ui.js';
@@ -39,6 +40,7 @@ export class App {
       const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x34d1ff, depthTest: false }));
       l.renderOrder = 999; l.visible = false; l.frustumCulled = false; c.add(l); return l;
     });
+    this.remotes = this.controllers.map(() => remote(this.scene));
     this.ui = new UI(this);
     this.session = null; this.refType = 'local-floor'; this.eyeOffset = 0;
     this.inSession = false; this.padAlways = false;
@@ -165,7 +167,7 @@ export class App {
   desktopRay() {
     this.camera.updateMatrixWorld(true);
     const o = new THREE.Vector3().setFromMatrixPosition(this.camera.matrixWorld);
-    const d = this.ui.isOpen || this.ui.pad.mesh.visible ? new THREE.Vector3(this.pointer.x, this.pointer.y, 0.5).unproject(this.camera).sub(o).normalize()
+    const d = this.modeName === "orbit" || this.ui.isOpen || this.ui.pad.mesh.visible ? new THREE.Vector3(this.pointer.x, this.pointer.y, 0.5).unproject(this.camera).sub(o).normalize()
       : new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.getWorldQuaternion(this._tmpQ));
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, -1), d);
     return { origin: o, dir: d, quat: q, hand: null };
@@ -199,6 +201,7 @@ export class App {
         const down = !!(rays[i].hand && this.bindings.isDown(rays[i].hand, 'fire')) || this._selStart[i];
         fireNow = down && !this._firePrev[i] && now - this._uiClickT > 0.35; this._firePrev[i] = down || (rays[i].hand ? rays[i].hand.selecting : false);
       } else fireNow = this.pointer.justDown;
+      rays[i].pressed = fireNow;
       const hit = uiHits[i];
       if (xr) {
         const l = this.lasers[i]; l.visible = uiActive || !!this.laserAlways;
@@ -211,6 +214,7 @@ export class App {
     if (this.mode && this.mode.update && !(this.ui.isOpen && this.mode.pausable !== false)) this.mode.update(this.frameInfo);
     else if (this.mode && this.mode.idle) this.mode.idle(this.frameInfo);
     this._selStart[0] = this._selStart[1] = false; this.pointer.justDown = false;
+    this.remotes.forEach((draw,i) => draw(this, xr && (this.modeName === "orbit" || this.ui.isOpen || this.modeName === "viewer") && rays[i]));
     this.renderer.render(this.scene, this.camera);
   }
 

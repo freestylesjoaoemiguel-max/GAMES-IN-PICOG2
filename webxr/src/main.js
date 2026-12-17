@@ -1,5 +1,6 @@
+import { Orbit } from './modes/orbit.js';
 import { App } from './app.js';
-import { ApkReader, listEnvironments } from './apk.js';
+import { openEnvironmentArchive, listEnvironments } from './apk.js';
 import { ViewerMode } from './modes/viewer.js';
 import { PegaPegaMode } from './modes/pegapega.js';
 import { FpsMode } from './modes/fps.js';
@@ -12,9 +13,10 @@ window.app = app;   // para depuração/testes
 app.register('viewer', new ViewerMode(app));
 app.register('pegapega', new PegaPegaMode(app));
 app.register('fps', new FpsMode(app));
-app.selected = store.getItem('pico-webxr-mode') || 'pegapega';
+app.register('orbit', new Orbit(app, startMode));
+app.selected = 'orbit';
 
-const MODES = { viewer: 'Ambientes (Metulas)', pegapega: 'Pega-Pega (Gorilla)', fps: 'Operation Zero (FPS)' };
+const MODES = { orbit: 'Órbita', viewer: 'Ambientes (Metulas)', pegapega: 'Pega-Pega (Gorilla)', fps: 'Operation Zero (FPS)' };
 
 async function startMode(name) {
   app.selected = name; try { store.setItem('pico-webxr-mode', name); } catch (e) { /* ok */ }
@@ -66,7 +68,7 @@ function diagSpec() {
 }
 
 app.menuBuilder = () => ({
-  title: 'PICO G2 · WebXR',
+  title: 'ÓRBITA   /   Menu rápido',
   lines: [`Modo atual: ${MODES[app.modeName] || '—'}   ·   FPS ${app.fps.toFixed(0)}`, app.apk ? 'APK carregado ✔' : 'APK dos ambientes: não carregado (escolha na página)'],
   buttons: [
     { label: '🌍 Ambientes', cb: () => startMode('viewer'), active: app.modeName === 'viewer' },
@@ -75,6 +77,7 @@ app.menuBuilder = () => ({
     { label: '⚙ Configurações', cb: () => app.ui.open(settingsSpec, 0.4) },
     { label: '🎮 Mapear botões', cb: () => { app.learnMsg = ''; app.ui.open(mapSpec, 0.2); } },
     { label: '🩺 Diagnóstico', cb: () => app.ui.open(diagSpec, 0.5) },
+    { label: '◉ Biblioteca Órbita', wide: true, cb: () => startMode('orbit') },
     { label: '▶ Continuar', cb: () => app.ui.close() },
     { label: '⏏ Sair do VR', cb: () => (app.inSession ? app.exitVR() : app.ui.close()) },
   ],
@@ -102,7 +105,7 @@ function refreshHome() {
 async function loadApk(file) {
   const info = $('apk-info'); info.textContent = 'Lendo ' + file.name + '…';
   try {
-    const apk = await ApkReader.open(file);
+    const apk = await openEnvironmentArchive(file);
     const envs = listEnvironments(apk);
     if (!envs.length) throw new Error('Este arquivo não contém ambientes (assets/env/*/scene.bin). Escolha o Metulas.apk.');
     app.apk = apk; app.apkInfo = { name: file.name, size: file.size, envs: envs.map((e) => e.name) };

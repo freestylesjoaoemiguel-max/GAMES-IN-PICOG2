@@ -1,9 +1,16 @@
 # Pico G2 · WebXR — jogos e ambientes direto no navegador
 
+[Órbita no GitHub Pages](https://freestylesjoaoemiguel-max.github.io/GAMES-IN-PICOG2/webxr/)
+
 Nada para instalar: abra uma página **HTTPS** no **Navegador do Pico**, toque em **ENTRAR EM VR**.
+
+Na biblioteca, escolha a paisagem e depois o jogo. Para voltar, olhe para baixo, abra o menu e escolha **Biblioteca Órbita**. O recorde e a paisagem ficam no armazenamento local do navegador quando disponível.
+
+Para importar, selecione **Ambientes (Metulas)** antes de entrar em VR. Use o APK, um ZIP contendo o APK ou uma pasta compactada com `assets/env/<nome>/scene.bin` e os arquivos associados. Se o navegador não suportar a descompactação, extraia o APK primeiro. Só os dados de cena são lidos. O aplicativo não executa código Android. O controle virtual estima a posição em 3DoF e usa os botões disponíveis no Pico.
 
 | Modo | O que é | Precisa de arquivos? |
 |---|---|---|
+| **Órbita** | Biblioteca flutuante com Baía Solar, Estação Lunar e Cristais. Aponte e aperte o gatilho para recolher cristais durante 30 segundos. | Não |
 | 🦍 **Pega-Pega** | Estilo *Gorilla Tag*: balance o(s) braço(s) para empurrar chão, paredes e árvores; solte para lançar o corpo. 5 bots (um é o pegador). | Não |
 | 🔫 **Operation Zero** | Atirador em ondas de robôs: mire com o controle (raio), gatilho atira, touchpad anda. | Não |
 | 🌍 **Ambientes (Metulas)** | Visita os **7 ambientes 3D** do `Metulas.apk` (bolhas, cidade cyber, deserto, domo, ryokan, estação espacial, cabana de inverno). | Sim: **o seu** `Metulas.apk`, escolhido na página (lido só no aparelho) |

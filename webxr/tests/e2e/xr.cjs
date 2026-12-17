@@ -98,6 +98,18 @@ const INIT = `${IWER}
   assert.ok(Math.hypot(q1.p[0] - q0[0], q1.p[2] - q0[2]) > 0.2, 'o corpo se moveu empurrando o chão com o braço');
   await page.screenshot({ path: OUT + '/xr-pega.png' });
 
+  await page.evaluate(() => window.app.setMode('orbit'));
+  await page.waitForTimeout(700);
+  for (const label of ['Estação Lunar', 'Cristais']) {
+    assert.equal(await aimAt(label), 'ok');
+    await page.waitForTimeout(500);
+    await page.evaluate(() => window.__dev.controllers.right.updateButtonValue('trigger', 1));
+    await page.waitForTimeout(350);
+    await page.evaluate(() => window.__dev.controllers.right.updateButtonValue('trigger', 0));
+    await page.waitForTimeout(700);
+  }
+  assert.ok(await page.evaluate(() => window.app.mode.night && window.app.mode.playing));
+  console.log('OK Órbita XR');
   // sair
   await page.evaluate(() => window.app.exitVR()); await page.waitForFunction(() => !window.app.inSession, null, { timeout: 5000 });
   await browser.close(); server.close();

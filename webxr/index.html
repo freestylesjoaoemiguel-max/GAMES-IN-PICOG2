@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pico G2 · WebXR</title>
+<title>Órbita · Pico G2</title>
 <meta name="description" content="Jogos e ambientes 3D em WebXR para o Pico G2 / G2 4K, direto no navegador.">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -12,8 +12,8 @@
 <div id="bar2d" class="hidden"><button id="btn-back">← Voltar</button><button id="btn-menu2d">☰ Menu</button><span>Modo teste 2D: arraste = olhar · WASD = andar · clique = atirar · R = recarregar · Esc = menu</span></div>
 
 <main id="home">
-  <h1>Pico G2 · WebXR</h1>
-  <p class="sub">Roda direto no navegador do headset — nada para instalar.</p>
+  <h1>Órbita · Pico G2</h1>
+  <p class="sub">WEBXR   /   3 jogos   ·   2 paisagens   ·   1 controle</p>
 
   <section class="card">
     <div class="badges"><span id="st-https" class="badge">…</span><span id="st-xr" class="badge">…</span><span id="st-astc" class="badge">…</span></div>
@@ -23,13 +23,14 @@
   </section>
 
   <section class="card">
-    <h2>O que jogar</h2>
+    <h2>Onde começar</h2>
+    <label class="opt"><input type="radio" name="mode" value="orbit"> <b>◉ Biblioteca Órbita</b><small>Entre na Baía Solar ou na Estação Lunar. Em Cristais, aponte e use o gatilho para marcar pontos em 30 segundos.</small></label>
     <label class="opt"><input type="radio" name="mode" value="pegapega"> <b>🦍 Pega-Pega</b><small>Estilo Gorilla Tag: balance os braços para correr e pular. Sem arquivos externos.</small></label>
     <label class="opt"><input type="radio" name="mode" value="fps"> <b>🔫 Operation Zero</b><small>Atirador em ondas: mire com o controle, gatilho atira, touchpad anda.</small></label>
-    <label class="opt"><input type="radio" name="mode" value="viewer"> <b>🌍 Ambientes (Metulas)</b><small>Visita os 7 ambientes 3D do seu Metulas.apk, lendo o arquivo só no seu aparelho.</small></label>
+    <label class="opt"><input type="radio" name="mode" value="viewer"> <b>🌍 Ambientes (Metulas)</b><small>Abre os ambientes compatíveis do seu APK ou ZIP, lendo o arquivo só no seu aparelho.</small></label>
     <div id="apk-box" style="display:none">
-      <p class="hint">Escolha o <b>Metulas.apk</b> (nenhum dado sai do seu aparelho; o arquivo não é enviado a lugar nenhum).</p>
-      <input id="apk-file" type="file">
+      <p class="hint">Escolha o <b>Metulas.apk ou ZIP</b> (nenhum dado sai do seu aparelho; o arquivo não é enviado a lugar nenhum).</p>
+      <input id="apk-file" type="file" accept=".apk,.zip">
       <p id="apk-info" class="hint"></p>
     </div>
   </section>

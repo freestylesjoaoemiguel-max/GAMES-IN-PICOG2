@@ -9,6 +9,7 @@ const OUT = process.env.SHOTS || '/tmp';
   await page.goto(url); await page.waitForFunction(() => window.app);
   assert.ok(await page.textContent('#st-https'), 'status https');
   await page.screenshot({ path: OUT + '/home.png' });
+  await page.check('input[value=pegapega]');
   await page.click('#btn-2d');
   // Pega-Pega
   await page.waitForFunction(() => window.app.modeName === 'pegapega');

@@ -86,3 +86,21 @@ export function listEnvironments(apk) {
   }
   return [...envs.entries()].filter(([, files]) => files.includes('scene.bin')).map(([name, files]) => ({ name, files: files.sort() }));
 }
+
+export async function openEnvironmentArchive(file) {
+  let apk = await ApkReader.open(file);
+  // ZIP com um APK interno ou pasta extra antes de assets/.
+  const names = [...apk.entries.keys()];
+  const nested = names.find(n => /[.]apk$/i.test(n));
+  if (!listEnvironments(apk).length && nested) {
+    if (apk.entries.get(nested).usize > 512 * 1024 * 1024) throw new Error('Extraia o APK antes de abrir.');
+    apk = await ApkReader.open(await apk.blob_(nested));
+  }
+  if (!listEnvironments(apk).length) {
+    for (const [name,entry] of [...apk.entries]) {
+      const at = name.indexOf('/assets/env/');
+      if (at >= 0) apk.entries.set(name.slice(at+1),entry);
+    }
+  }
+  return apk;
+}
